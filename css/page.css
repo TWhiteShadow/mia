@@ -1,0 +1,40 @@
+/* Page-level composition: reveal, anchors, rhythm between sections. */
+
+/* Reveal on scroll (only when JS marked the section; content visible otherwise) */
+html.page-js [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s var(--ease-out-expo), transform var(--dur-spring) var(--ease-spring);
+}
+html.page-js [data-reveal].is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.page-js [data-reveal] { opacity: 1; transform: none; transition: none; }
+}
+
+/* Anchors land below the sticky glass header */
+html.page-js { scroll-padding-top: 4.5rem; }
+html.page-js [data-module], html.page-js .s-problem, html.page-js .s-features,
+html.page-js .s-trust, html.page-js .s-download { scroll-margin-top: 4.5rem; }
+
+/* Rhythm: the two night sections read as sheets laid over the light page.
+   They overlap their neighbours by one corner radius so the rounded edges
+   reveal the neighbour's own background, never a seam. */
+html.page-js { --page-sheet: clamp(1.5rem, 4vw, 3rem); }
+html.page-js #story { padding-bottom: calc(var(--space-9) + var(--page-sheet)); }
+html.page-js #demo {
+  position: relative; z-index: 2;
+  margin-top: calc(var(--page-sheet) * -1);
+  border-radius: var(--page-sheet);
+}
+html.page-js #family {
+  position: relative; z-index: 1;
+  margin-top: calc(var(--page-sheet) * -1);
+  padding-top: calc(var(--space-9) + var(--page-sheet));
+}
+html.page-js #trust { padding-bottom: calc(var(--space-9) + var(--page-sheet)); }
+html.page-js #download {
+  position: relative; z-index: 2;
+  margin-top: calc(var(--page-sheet) * -1);
+  border-radius: var(--page-sheet) var(--page-sheet) 0 0;
+}

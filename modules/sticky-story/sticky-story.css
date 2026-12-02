@@ -1,0 +1,70 @@
+/* sticky-story: pinned phone, scrolling captions. Mobile first, stacked. */
+.m-sticky-story { background: var(--ivoire); }
+.m-sticky-story .m-sticky-story__head { text-align: center; max-width: 40rem; margin-inline: auto; margin-bottom: var(--space-7); display: grid; gap: var(--space-3); }
+.m-sticky-story .m-sticky-story__head h2 { font-size: var(--text-3xl); }
+
+.m-sticky-story .m-sticky-story__layout { display: block; }
+.m-sticky-story .m-sticky-story__steps { display: grid; gap: var(--space-8); }
+.m-sticky-story .m-sticky-story__stage { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+
+.m-sticky-story .m-sticky-story__step { display: grid; justify-items: center; gap: var(--space-6); text-align: center; }
+.m-sticky-story .m-sticky-story__inline { margin: 0; width: 100%; display: grid; justify-items: center; padding: var(--space-6) 0 var(--space-4);
+  background: radial-gradient(60% 55% at 50% 50%, var(--miel-wash), transparent 75%); }
+.m-sticky-story .m-sticky-story__inline .phone { --phone-w: min(240px, 66vw); }
+.m-sticky-story .m-sticky-story__copy { display: grid; gap: var(--space-3); max-width: 28rem; justify-items: center; }
+.m-sticky-story .m-sticky-story__num { font-family: var(--font-display); font-weight: 600; font-size: var(--text-sm); letter-spacing: var(--track-eyebrow); color: var(--miel-ink); }
+.m-sticky-story .m-sticky-story__copy h3 { font-size: var(--text-2xl); line-height: var(--lead-title); }
+.m-sticky-story .m-sticky-story__copy p:last-child { color: var(--text-muted); font-size: var(--text-base); }
+
+@media (min-width: 768px) {
+  .m-sticky-story .m-sticky-story__layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .m-sticky-story .m-sticky-story__steps { gap: 0; }
+  .m-sticky-story .m-sticky-story__stage {
+    display: grid; place-items: center; position: sticky; top: 0; width: auto; height: 100vh; height: 100svh; overflow: visible; opacity: 1; pointer-events: auto; order: 2;
+  }
+  .m-sticky-story .m-sticky-story__steps { order: 1; }
+
+  /* inline phones are only for the stacked layout: keep them out of layout but loadable */
+  .m-sticky-story .m-sticky-story__inline { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; opacity: 0; pointer-events: none; background: none; }
+
+  .m-sticky-story .m-sticky-story__step {
+    min-height: 88vh; min-height: 88svh; align-content: center; justify-items: start; text-align: left; gap: 0;
+    opacity: 0.28; transform: translateX(0);
+    transition: opacity var(--dur-slow) var(--ease-out-expo);
+  }
+  .m-sticky-story .m-sticky-story__step.is-active { opacity: 1; }
+  .m-sticky-story .m-sticky-story__copy { justify-items: start; max-width: 26rem; }
+  .m-sticky-story .m-sticky-story__copy h3 { font-size: var(--text-2xl); letter-spacing: var(--track-display); }
+  .m-sticky-story .m-sticky-story__copy p:last-child { font-size: var(--text-lg); line-height: 1.5; }
+  .m-sticky-story .m-sticky-story__num { padding: 0.25rem 0.75rem; border-radius: var(--radius-pill); background: var(--miel-wash); border: 1px solid var(--miel-light); }
+
+  .m-sticky-story .m-sticky-story__halo {
+    position: absolute; width: min(34rem, 90%); aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(closest-side, var(--miel-wash), rgba(254, 244, 222, 0));
+    box-shadow: none; pointer-events: none;
+  }
+  .m-sticky-story .m-sticky-story__device { position: relative; --pw: min(300px, calc((100vh - 7rem) / 2.16), 38vw); width: var(--pw); }
+  .m-sticky-story .m-sticky-story__device .phone { --phone-w: var(--pw); margin-inline: auto; }
+  .m-sticky-story .m-sticky-story__screens { position: relative; width: 100%; aspect-ratio: 780 / 1688; border-radius: 12.5% / 5.8%; overflow: hidden; background: var(--ivoire); }
+  .m-sticky-story .m-sticky-story__screens .phone__screen {
+    position: absolute; inset: 0; height: 100%; opacity: 0; will-change: opacity, transform;
+  }
+  .m-sticky-story .m-sticky-story__screens .phone__screen:first-child { opacity: 1; }
+
+  .m-sticky-story .m-sticky-story__progress {
+    position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+    display: grid; gap: var(--space-3);
+  }
+  .m-sticky-story .m-sticky-story__dot {
+    display: block; width: 6px; height: 6px; border-radius: var(--radius-pill); background: var(--mist-deep);
+    transition: height var(--dur-spring) var(--ease-spring), background-color var(--dur-fast) ease;
+  }
+  .m-sticky-story .m-sticky-story__dot.is-active { height: 22px; background: var(--miel); }
+}
+@media (min-width: 768px) and (max-width: 1100px) {
+  .m-sticky-story .m-sticky-story__progress { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .m-sticky-story .m-sticky-story__step { transition: none; }
+  .m-sticky-story .m-sticky-story__dot { transition: none; }
+}
